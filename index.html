@@ -1,0 +1,500 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Arthur Lindolpho</title>
+<meta name="description" content="Arthur Tavares Lindolpho: Ciência de Dados, Machine Learning e Inteligência Artificial. Engenharia de Computação, UERJ.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: caderno de laboratório — papel quadriculado, coluna de leitura à esquerda, "ficha do modelo" no hero; projetos como cartões de resultado com métrica em destaque. */
+:root{
+  --paper:#f5f7fb;
+  --sheet:#ffffff;
+  --ink:#141a2e;
+  --muted:#5a6380;
+  --line:#dde2ee;
+  --grid:rgba(39,71,214,.055);
+  --accent:#2747d6;
+  --accent-soft:#e7ecfd;
+  --signal:#c27a00;
+  --font-display:"Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --font-body:"IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --font-mono:"IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --step--1:.8125rem; --step-0:1rem; --step-1:1.1875rem; --step-2:1.5rem; --step-3:2.125rem; --step-4:clamp(2.5rem, 6vw, 4.25rem);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#0c1120; --sheet:#121a2e; --ink:#e6eaf5; --muted:#97a1bd; --line:#253150;
+    --grid:rgba(125,149,255,.06); --accent:#8ea2ff; --accent-soft:#1b2648; --signal:#f0b44c;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#0c1120; --sheet:#121a2e; --ink:#e6eaf5; --muted:#97a1bd; --line:#253150;
+  --grid:rgba(125,149,255,.06); --accent:#8ea2ff; --accent-soft:#1b2648; --signal:#f0b44c;
+  color-scheme:dark;
+}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{
+  background-color:var(--paper);
+  background-image:
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size:24px 24px;
+  color:var(--ink);
+  font-family:var(--font-body);
+  font-size:var(--step-0);
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+}
+a{color:var(--accent);text-underline-offset:3px}
+a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+h1,h2,h3{font-family:var(--font-display);line-height:1.1;text-wrap:balance;margin:0}
+p{margin:0}
+
+.wrap{
+  max-width:1120px;margin:0 auto;
+  padding-left:max(16px, env(safe-area-inset-left, 0px));
+  padding-right:max(16px, env(safe-area-inset-right, 0px));
+}
+
+/* Navegação */
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--paper)}
+.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:color-mix(in srgb, var(--paper) 88%, transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:12px}
+.brand{font-family:var(--font-mono);font-size:var(--step--1);color:var(--ink);text-decoration:none;letter-spacing:.02em}
+.brand b{color:var(--accent);font-weight:500}
+.nav ul{display:flex;gap:20px;list-style:none;margin:0;padding:0;flex-wrap:wrap}
+.nav ul a{color:var(--muted);text-decoration:none;font-size:var(--step--1);font-weight:500}
+.nav ul a:hover{color:var(--ink)}
+@media (max-width:640px){.nav ul{display:none}}
+
+/* Hero */
+.hero{padding-block:64px 56px}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:48px;align-items:start}
+@media (max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr);gap:36px}.hero{padding-block:40px}}
+.eyebrow{font-family:var(--font-mono);font-size:var(--step--1);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);display:flex;align-items:center;gap:10px}
+.eyebrow::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--signal);box-shadow:0 0 0 4px color-mix(in srgb, var(--signal) 22%, transparent)}
+.hero h1{font-size:var(--step-4);font-weight:800;letter-spacing:-.025em;margin-top:18px}
+.hero h1 span{color:var(--accent)}
+.lede{font-size:var(--step-1);color:var(--muted);max-width:58ch;margin-top:20px}
+.lede strong{color:var(--ink);font-weight:600}
+.meta{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:22px;font-size:var(--step--1);color:var(--muted);font-family:var(--font-mono)}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border-radius:8px;font-weight:600;font-size:.9375rem;text-decoration:none;border:1px solid var(--line);color:var(--ink);background:var(--sheet);transition:transform .15s ease,border-color .15s ease}
+.btn:hover{transform:translateY(-1px);border-color:var(--accent)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--sheet)}
+.btn svg{width:18px;height:18px;flex:none}
+
+/* Ficha do modelo */
+.card-model{background:var(--sheet);border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 18px 40px -28px rgba(20,26,46,.45)}
+.card-model header{display:flex;gap:16px;align-items:center;padding:18px;border-bottom:1px solid var(--line)}
+.avatar{width:72px;height:72px;border-radius:12px;object-fit:cover;object-position:50% 18%;flex:none;border:1px solid var(--line)}
+.card-model header h2{font-size:var(--step-1);font-weight:700}
+.card-model header p{font-family:var(--font-mono);font-size:var(--step--1);color:var(--muted)}
+.kv{display:grid;grid-template-columns:auto minmax(0,1fr);font-size:.875rem;margin:0}
+.kv dt,.kv dd{padding:9px 18px;border-bottom:1px dashed var(--line);margin:0}
+.kv dt{font-family:var(--font-mono);color:var(--muted);font-size:var(--step--1);padding-right:8px}
+.kv dd{text-align:right;font-weight:500;min-width:0}
+.kv dd.status{color:var(--signal);font-weight:600}
+.speedup{padding:16px 18px 18px}
+.speedup .lbl{display:flex;justify-content:space-between;font-family:var(--font-mono);font-size:var(--step--1);color:var(--muted)}
+.bars{display:grid;gap:8px;margin-top:10px}
+.bar{display:grid;grid-template-columns:62px minmax(0,1fr) 64px;align-items:center;gap:10px;font-size:var(--step--1);font-family:var(--font-mono);font-variant-numeric:tabular-nums}
+.track{height:10px;background:var(--accent-soft);border-radius:5px;overflow:hidden}
+.fill{height:100%;border-radius:5px;background:var(--muted);transform-origin:left;animation:grow 1.3s cubic-bezier(.2,.7,.2,1) both}
+.fill.fast{background:var(--accent);animation-delay:.25s}
+.bar span:last-child{text-align:right}
+@keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.speedup .x{margin-top:12px;font-family:var(--font-display);font-size:var(--step-2);font-weight:800;color:var(--accent)}
+.speedup .x small{font-family:var(--font-body);font-size:var(--step--1);font-weight:400;color:var(--muted);margin-left:6px}
+
+/* Seções */
+section{padding-block:56px}
+.sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:28px;border-bottom:1px solid var(--line);padding-bottom:14px}
+.sec-head h2{font-size:var(--step-3);font-weight:700;letter-spacing:-.015em}
+.sec-head p{color:var(--muted);font-size:.9375rem;max-width:52ch}
+
+/* Sobre */
+.about{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:40px}
+@media (max-width:860px){.about{grid-template-columns:minmax(0,1fr);gap:28px}}
+.about .text{display:grid;gap:16px;max-width:65ch;font-size:1.0625rem}
+.highlights{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden;align-self:start}
+.hl{background:var(--sheet);padding:18px}
+.hl b{display:block;font-family:var(--font-display);font-size:var(--step-3);font-weight:800;line-height:1;color:var(--ink);font-variant-numeric:tabular-nums}
+.hl span{display:block;margin-top:8px;font-size:var(--step--1);color:var(--muted);line-height:1.4}
+
+/* Experiência */
+.timeline{list-style:none;margin:0;padding:0;display:grid;gap:0}
+.job{display:grid;grid-template-columns:180px minmax(0,1fr);gap:28px;padding-block:24px;border-bottom:1px solid var(--line)}
+.job:last-child{border-bottom:0}
+@media (max-width:700px){.job{grid-template-columns:minmax(0,1fr);gap:8px}}
+.when{font-family:var(--font-mono);font-size:var(--step--1);color:var(--muted);font-variant-numeric:tabular-nums;padding-top:4px}
+.when .now{display:inline-block;margin-top:6px;padding:2px 8px;border-radius:999px;background:var(--accent-soft);color:var(--accent);font-weight:500}
+.job h3{font-size:var(--step-1);font-weight:700}
+.job .org{color:var(--accent);font-weight:600;font-size:.9375rem;margin-top:2px}
+.job ul{margin:12px 0 0;padding-left:18px;display:grid;gap:6px;color:var(--muted)}
+.job ul strong{color:var(--ink);font-weight:600}
+
+/* Projetos */
+.projects{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+@media (max-width:760px){.projects{grid-template-columns:minmax(0,1fr)}}
+.proj{background:var(--sheet);border:1px solid var(--line);border-radius:12px;padding:22px;display:flex;flex-direction:column;gap:12px;min-width:0;transition:border-color .15s ease,transform .15s ease}
+.proj:hover{border-color:var(--accent);transform:translateY(-2px)}
+.proj.feature{grid-column:1 / -1;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:28px;align-items:center}
+@media (max-width:760px){.proj.feature{grid-template-columns:minmax(0,1fr);gap:16px}}
+.proj .area{font-family:var(--font-mono);font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.proj h3{font-size:var(--step-2);font-weight:700;letter-spacing:-.01em}
+.proj.feature h3{font-size:var(--step-3)}
+.proj p{color:var(--muted)}
+.metric{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;padding-block:10px;border-block:1px dashed var(--line)}
+.metric b{font-family:var(--font-display);font-size:var(--step-3);font-weight:800;color:var(--accent);line-height:1;font-variant-numeric:tabular-nums}
+.metric span{font-size:var(--step--1);color:var(--muted);font-family:var(--font-mono)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto}
+.tags li{list-style:none;font-family:var(--font-mono);font-size:.75rem;padding:3px 8px;border-radius:6px;background:var(--accent-soft);color:var(--ink)}
+.tags{padding:0;margin-bottom:0}
+.proj .link{font-weight:600;font-size:.9rem;text-decoration:none;display:inline-flex;gap:6px;align-items:center}
+.proj .link:hover{text-decoration:underline}
+.badge{display:inline-block;font-family:var(--font-mono);font-size:.75rem;padding:3px 9px;border-radius:999px;border:1px solid var(--signal);color:var(--signal);font-weight:500}
+.feature-side{display:grid;gap:14px}
+.mini-table{width:100%;border-collapse:collapse;font-size:.875rem;font-variant-numeric:tabular-nums}
+.mini-table th,.mini-table td{padding:8px 0;border-bottom:1px solid var(--line);text-align:left}
+.mini-table th{font-family:var(--font-mono);font-weight:400;font-size:.75rem;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.mini-table td:last-child,.mini-table th:last-child{text-align:right}
+.mini-table tr.best td{color:var(--accent);font-weight:600}
+
+/* Competências */
+.skills{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+@media (max-width:860px){.skills{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.skills{grid-template-columns:minmax(0,1fr)}}
+.skill{padding:18px 0;border-top:2px solid var(--ink)}
+.skill h3{font-size:var(--step-0);font-weight:700;font-family:var(--font-body)}
+.skill p{margin-top:8px;color:var(--muted);font-size:.9375rem}
+
+/* Formação */
+.edu{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
+@media (max-width:760px){.edu{grid-template-columns:minmax(0,1fr)}}
+.panel{background:var(--sheet);border:1px solid var(--line);border-radius:12px;padding:22px}
+.panel h3{font-size:var(--step-1);font-weight:700}
+.panel .sub{color:var(--muted);margin-top:4px}
+.cert{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:0}
+.cert li{display:flex;justify-content:space-between;gap:16px;padding-block:10px;border-bottom:1px dashed var(--line);font-size:.9375rem}
+.cert li:last-child{border-bottom:0}
+.cert li span:last-child{font-family:var(--font-mono);font-size:var(--step--1);color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums}
+
+/* Contato */
+.contact{background:var(--ink);color:var(--paper);border-radius:16px;padding:40px;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:32px;align-items:center}
+@media (max-width:760px){.contact{grid-template-columns:minmax(0,1fr);padding:28px}}
+.contact h2{font-size:var(--step-3);font-weight:800;letter-spacing:-.015em}
+.contact p{margin-top:12px;opacity:.78;max-width:50ch}
+.contact .links{display:grid;gap:10px}
+.contact .links a{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 16px;border-radius:10px;border:1px solid color-mix(in srgb, var(--paper) 22%, transparent);color:var(--paper);text-decoration:none;font-weight:600;transition:background .15s ease}
+.contact .links a:hover{background:color-mix(in srgb, var(--paper) 10%, transparent)}
+.contact .links a span{font-family:var(--font-mono);font-weight:400;font-size:var(--step--1);opacity:.7;overflow-wrap:anywhere}
+
+footer{padding-block:32px 48px;color:var(--muted);font-size:var(--step--1);font-family:var(--font-mono)}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+</style>
+<style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+</head>
+<body>
+
+<nav class="nav" aria-label="Seções">
+  <div class="wrap">
+    <a class="brand" href="#topo">arthur<b>.</b>lindolpho</a>
+    <ul>
+      <li><a href="#sobre">Sobre</a></li>
+      <li><a href="#experiencia">Experiência</a></li>
+      <li><a href="#projetos">Projetos</a></li>
+      <li><a href="#competencias">Competências</a></li>
+      <li><a href="#contato">Contato</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero" id="topo">
+  <div class="wrap">
+    <div>
+      <p class="eyebrow">Buscando vaga de Cientista de Dados Jr.</p>
+      <h1>Arthur Tavares Lindolpho<br><span>Ciência de Dados &amp; Machine Learning</span></h1>
+      <p class="lede">Estudante de Engenharia de Computação na <strong>UERJ</strong> e estagiário na <strong>Globo</strong>. Construo modelos preditivos com Scikit-learn e TensorFlow, uso <strong>HPC</strong> para acelerar experimentos e tenho interesse especial em <strong>IA Generativa e LLMs</strong>.</p>
+      <p class="meta"><span>Campos dos Goytacazes, RJ</span><span>Eng. de Computação · 2023–2028</span><span>Inglês intermediário</span></p>
+      <div class="cta">
+        <a class="btn primary" href="#projetos">Ver projetos</a>
+        <a class="btn" href="https://github.com/ArthurLindolpho" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.69 5.39-5.25 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>
+          GitHub
+        </a>
+        <a class="btn" href="https://linkedin.com/in/arthur-lindolpho" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg>
+          LinkedIn
+        </a>
+      </div>
+    </div>
+
+    <aside class="card-model" aria-label="Resumo do perfil">
+      <header>
+        <img class="avatar" src="data:image/jpeg;base64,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" alt="Foto de Arthur Lindolpho">
+        <div>
+          <h2>Ficha do perfil</h2>
+          <p>v2026.11 · github/ArthurLindolpho</p>
+        </div>
+      </header>
+      <dl class="kv">
+        <dt>foco</dt><dd>ML · Deep Learning · LLMs</dd>
+        <dt>atual</dt><dd>Estágio · Globo</dd>
+        <dt>pesquisa</dt><dd>IC · LEMEc/UERJ</dd>
+        <dt>publicação</dt><dd>XXIX ENMC · 2026</dd>
+        <dt>status</dt><dd class="status">buscando Cientista de Dados Jr.</dd>
+      </dl>
+      <div class="speedup">
+        <div class="lbl"><span>busca em grade · 6.144 combinações</span><span>SLURM</span></div>
+        <div class="bars">
+          <div class="bar"><span>serial</span><div class="track"><div class="fill" style="width:100%"></div></div><span>~51 h</span></div>
+          <div class="bar"><span>HPC</span><div class="track"><div class="fill fast" style="width:2%"></div></div><span>48 min</span></div>
+        </div>
+        <p class="x">~64× <small>mais rápido em cluster de supercomputação</small></p>
+      </div>
+    </aside>
+  </div>
+</header>
+
+<main>
+  <section id="sobre">
+    <div class="wrap">
+      <div class="sec-head"><h2>Sobre</h2></div>
+      <div class="about">
+        <div class="text">
+          <p>Sou estudante de Engenharia de Computação na UERJ, com base em Ciência de Dados e em pesquisa aplicada de Machine Learning. Gosto de levar um problema do dado bruto até um modelo avaliado com rigor: análise exploratória, engenharia de atributos, comparação de algoritmos e explicação dos resultados.</p>
+          <p>Na iniciação científica, treinei redes neurais para prever a resistência de arcabouços ósseos impressos em 3D e paralelizei a busca de hiperparâmetros em um cluster HPC. Na Friplan, trabalhei com arquitetura de dados em nuvem e com desenvolvimento de software assistido por agentes de IA. Hoje estou no estágio da Globo.</p>
+          <p>Boa parte dos meus projetos fica na área da saúde: diagnóstico de câncer de mama, risco gestacional, doenças oculares e pré-triagem hospitalar.</p>
+        </div>
+        <div class="highlights">
+          <div class="hl"><b>0,975</b><span>R² na previsão de resistência de arcabouços ósseos</span></div>
+          <div class="hl"><b>98%</b><span>acurácia no diagnóstico de câncer de mama (MLP)</span></div>
+          <div class="hl"><b>30+</b><span>estudantes capacitados no curso de Python para Engenharia</span></div>
+          <div class="hl"><b>40+</b><span>sessões de monitoria em Álgebra Linear</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="experiencia">
+    <div class="wrap">
+      <div class="sec-head"><h2>Experiência</h2><p>Indústria, pesquisa e ensino.</p></div>
+      <ol class="timeline">
+        <li class="job">
+          <div class="when">2026 – atual<br><span class="now">em andamento</span></div>
+          <div>
+            <h3>Estagiário</h3>
+            <p class="org">Globo</p>
+          </div>
+        </li>
+        <li class="job">
+          <div class="when">07/2026 – 2026</div>
+          <div>
+            <h3>Estagiário de Engenharia de Computação</h3>
+            <p class="org">Friplan</p>
+            <ul>
+              <li>Desenho de uma plataforma de dados para operações offshore: <strong>Data Lake</strong> em camadas medalhão (bronze, prata, ouro) no <strong>Microsoft Azure</strong>.</li>
+              <li>Estruturação do fluxo de desenvolvimento assistido por <strong>agentes de IA</strong> (Harness Engineering, exec plans).</li>
+            </ul>
+          </div>
+        </li>
+        <li class="job">
+          <div class="when">09/2025 – 05/2026</div>
+          <div>
+            <h3>Pesquisador de Iniciação Científica (bolsista) em IA e ML</h3>
+            <p class="org">LEMEc · UERJ</p>
+            <ul>
+              <li>Modelos preditivos para engenharia de materiais com <strong>Redes Neurais</strong>, <strong>Regressão Simbólica</strong> e Machine Learning, aplicados à substituição óssea.</li>
+              <li>Paralelização de buscas em grade em cluster HPC com <strong>SLURM</strong>: de ~51 horas para 48 minutos (speedup de ~64×).</li>
+              <li>Artigo aceito no <strong>XXIX ENMC (2026)</strong>.</li>
+            </ul>
+          </div>
+        </li>
+        <li class="job">
+          <div class="when">09/2025 – 05/2026</div>
+          <div>
+            <h3>Instrutor do Curso de Python para Engenharia</h3>
+            <p class="org">LEMA / LEMEc · UERJ</p>
+            <ul>
+              <li>Mais de <strong>30 estudantes</strong> capacitados em Python, lógica de programação, análise de dados e introdução a Machine Learning.</li>
+            </ul>
+          </div>
+        </li>
+        <li class="job">
+          <div class="when">05/2024 – 09/2025</div>
+          <div>
+            <h3>Monitor de Introdução à Álgebra Linear</h3>
+            <p class="org">UERJ</p>
+            <ul>
+              <li>Mais de <strong>40 sessões</strong> de revisão e exercícios para 4 turmas de engenharia.</li>
+            </ul>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="projetos">
+    <div class="wrap">
+      <div class="sec-head"><h2>Projetos em destaque</h2><p>Cada projeto traz a métrica principal no conjunto de teste e o código no GitHub.</p></div>
+      <div class="projects">
+
+        <article class="proj feature">
+          <div style="display:grid;gap:12px;min-width:0">
+            <p class="area">Pesquisa · Engenharia de materiais</p>
+            <h3>Resistência de arcabouços ósseos com redes neurais</h3>
+            <p>MLP que prevê a resistência à compressão de arcabouços de hidroxiapatita-grafeno impressos em 3D, treinada com cerca de 9.900 ensaios. A busca de hiperparâmetros cobriu 6.144 combinações, executadas em paralelo num cluster HPC.</p>
+            <ul class="tags"><li>TensorFlow</li><li>Keras</li><li>Regressão Simbólica</li><li>HPC</li><li>SLURM</li></ul>
+          </div>
+          <div class="feature-side">
+            <div class="metric"><b>R² 0,975</b><span>no conjunto de teste</span></div>
+            <span class="badge">Artigo · XXIX ENMC 2026</span>
+          </div>
+        </article>
+
+        <article class="proj">
+          <p class="area">Saúde · Classificação binária</p>
+          <h3>Diagnóstico de câncer de mama</h3>
+          <p>Rede neural MLP que classifica tumores como benignos ou malignos a partir de 30 características celulares (Wisconsin Diagnostic). Busca em grade com 768 combinações e validação cruzada.</p>
+          <div class="metric"><b>98%</b><span>acurácia no teste</span></div>
+          <ul class="tags"><li>Keras</li><li>MLP</li><li>Validação cruzada</li></ul>
+          <a class="link" href="https://github.com/ArthurLindolpho/Predicao_cancer_de_mama_RedesNeurais" target="_blank" rel="noopener">Ver repositório →</a>
+        </article>
+
+        <article class="proj">
+          <p class="area">Saúde · Multiclasse · Explicabilidade</p>
+          <h3>Classificação de risco gestacional</h3>
+          <p>Comparação de 6 algoritmos (MLP, Random Forest, XGBoost, SVM, Regressão Logística e Árvore de Decisão) com SMOTE para balanceamento e SHAP para explicar as previsões.</p>
+          <div class="metric"><b>AUC 0,96</b><span>na classe de alto risco</span></div>
+          <ul class="tags"><li>XGBoost</li><li>SMOTE</li><li>SHAP</li></ul>
+          <a class="link" href="https://github.com/ArthurLindolpho/Predicao_gravidez_de_risco_MachineLearning" target="_blank" rel="noopener">Ver repositório →</a>
+        </article>
+
+        <article class="proj">
+          <p class="area">Séries temporais · Finanças</p>
+          <h3>Previsão no mercado financeiro</h3>
+          <p>SimpleRNN e LSTM para prever o preço da VALE3 cinco minutos à frente, com dados minuto a minuto do Yahoo Finance, teste de robustez com ruído gaussiano e simulação em tempo real.</p>
+          <div class="metric"><b>R² 0,984</b><span>previsão a 5 minutos</span></div>
+          <ul class="tags"><li>LSTM</li><li>SimpleRNN</li><li>yfinance</li></ul>
+          <a class="link" href="https://github.com/ArthurLindolpho/Predicao_mercado_financeiro_RedesNeurais" target="_blank" rel="noopener">Ver repositório →</a>
+        </article>
+
+        <article class="proj">
+          <p class="area">Regressão · Mercado imobiliário</p>
+          <h3>Preço de diárias no Airbnb do Rio</h3>
+          <p>Coleta, limpeza, EDA e engenharia de atributos para estimar o preço da diária. Comparação entre Regressão Linear, Random Forest e Extra Trees; modelo final salvo para produção.</p>
+          <div class="metric"><b>R² 97,5%</b><span>MAE R$ 11,54</span></div>
+          <ul class="tags"><li>Scikit-learn</li><li>Extra Trees</li><li>Plotly</li></ul>
+          <a class="link" href="https://github.com/ArthurLindolpho/Predicao_de_precos_no_AirBnb" target="_blank" rel="noopener">Ver repositório →</a>
+        </article>
+
+        <article class="proj">
+          <p class="area">Visão computacional · Saúde</p>
+          <h3>Classificação de doenças oculares</h3>
+          <p>Comparação entre CNN clássica, VGG19 e EfficientNetB0 em imagens de fundo de olho, com experimentos repetidos em 5 sementes e resultados reportados como média ± desvio padrão.</p>
+          <div class="metric"><b>73,8%</b><span>acurácia VGG19 · 4 classes · ±2,6</span></div>
+          <ul class="tags"><li>TensorFlow</li><li>VGG19</li><li>EfficientNet</li></ul>
+          <a class="link" href="https://github.com/ArthurLindolpho/deep_learning_for_eye_diseases_classification" target="_blank" rel="noopener">Ver repositório →</a>
+        </article>
+
+        <article class="proj">
+          <p class="area">Grafos · Métodos numéricos</p>
+          <h3>Contaminação de afluentes</h3>
+          <p>Propagação de um poluente numa rede de rios: Dijkstra com fila de prioridade calcula o tempo de chegada a cada ponto e Runge-Kutta de 4ª ordem, implementado do zero, simula a concentração.</p>
+          <div class="metric"><b>Dijkstra + RK4</b><span>Matemática Discreta 2</span></div>
+          <ul class="tags"><li>NetworkX</li><li>NumPy</li><li>EDOs</li></ul>
+          <a class="link" href="https://github.com/ArthurLindolpho/Contaminacao-de-afluentes-com-teoria-de-grafos" target="_blank" rel="noopener">Ver repositório →</a>
+        </article>
+
+        <article class="proj">
+          <p class="area">Produto · IA aplicada à saúde</p>
+          <h3>TRIAD · pré-triagem hospitalar</h3>
+          <p>Plataforma em que o paciente relata sintomas por chat antes de chegar e a IA gera resumo clínico, classificação de risco (Manchester adaptado) e especialidade. Programa Supernova Sebrae · IPRJ/UERJ.</p>
+          <div class="metric"><b>DDD</b><span>FastAPI · Next.js · AWS</span></div>
+          <ul class="tags"><li>FastAPI</li><li>Next.js</li><li>Terraform</li></ul>
+          <a class="link" href="https://github.com/ArthurLindolpho/supernova" target="_blank" rel="noopener">Ver repositório →</a>
+        </article>
+
+        <article class="proj">
+          <p class="area">Data Science · Negócios</p>
+          <h3>Previsão de churn · Telecom X</h3>
+          <p>Pipeline completo de Data Science: EDA, engenharia de atributos e modelos de Machine Learning para prever cancelamentos de clientes, avaliados por AUC, F1 e precisão.</p>
+          <div class="metric"><b>Churn</b><span>AUC · F1 · precisão</span></div>
+          <ul class="tags"><li>Pandas</li><li>Scikit-learn</li><li>EDA</li></ul>
+          <a class="link" href="https://github.com/ArthurLindolpho/DataScience_TelecomX" target="_blank" rel="noopener">Ver repositório →</a>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <section id="competencias">
+    <div class="wrap">
+      <div class="sec-head"><h2>Competências</h2><p>Python e SQL em nível avançado.</p></div>
+      <div class="skills">
+        <div class="skill"><h3>Machine Learning e IA</h3><p>Scikit-learn, TensorFlow, Keras, XGBoost, Random Forest, redes neurais (MLP, RNN, LSTM, CNN), visão computacional, regressão simbólica, SHAP.</p></div>
+        <div class="skill"><h3>Análise de dados</h3><p>Pandas, NumPy, Matplotlib, Seaborn, Plotly, EDA, engenharia de atributos, Power BI, Excel avançado.</p></div>
+        <div class="skill"><h3>Engenharia de dados</h3><p>Pipelines ETL/ELT, Data Lake, arquitetura medalhão, SQL.</p></div>
+        <div class="skill"><h3>Cloud e computação</h3><p>Microsoft Azure, HPC, paralelização de código, SLURM.</p></div>
+        <div class="skill"><h3>IA no desenvolvimento</h3><p>Agentes de IA, Claude Code, Harness Engineering, exec plans.</p></div>
+        <div class="skill"><h3>Ferramentas</h3><p>Git, GitHub, Jupyter, HTML/CSS básico. Inglês intermediário.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="formacao">
+    <div class="wrap">
+      <div class="sec-head"><h2>Formação</h2></div>
+      <div class="edu">
+        <div class="panel">
+          <h3>Engenharia de Computação</h3>
+          <p class="sub">Universidade do Estado do Rio de Janeiro (UERJ) · 2023 – 2028</p>
+          <ul class="cert">
+            <li><span>Redes Neurais</span><span>disciplina</span></li>
+            <li><span>Visão Computacional</span><span>disciplina</span></li>
+            <li><span>Matemática Discreta 2</span><span>disciplina</span></li>
+          </ul>
+        </div>
+        <div class="panel">
+          <h3>Cursos e certificações</h3>
+          <p class="sub"><a href="https://github.com/ArthurLindolpho/Certificados" target="_blank" rel="noopener">Certificados no GitHub</a></p>
+          <ul class="cert">
+            <li><span>Formação em Data Science · Oracle &amp; Alura</span><span>348 h · 2026</span></li>
+            <li><span>Python Avançado · Hashtag Treinamentos</span><span>119 h · 2025</span></li>
+            <li><span>Análise de Dados · Hashtag Treinamentos</span><span>117 h · 2025</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contato">
+    <div class="wrap">
+      <div class="contact">
+        <div>
+          <h2>Vamos conversar</h2>
+          <p>Procuro uma vaga de Cientista de Dados Jr. para trabalhar com Machine Learning e Inteligência Artificial. Fico feliz em falar sobre vagas, pesquisa ou qualquer um dos projetos acima.</p>
+        </div>
+        <div class="links">
+          <a href="https://linkedin.com/in/arthur-lindolpho" target="_blank" rel="noopener">LinkedIn <span>in/arthur-lindolpho</span></a>
+          <a href="https://github.com/ArthurLindolpho" target="_blank" rel="noopener">GitHub <span>ArthurLindolpho</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap"><span>© 2026 Arthur Tavares Lindolpho</span><span>Campos dos Goytacazes, RJ</span></div>
+</footer>
+</body>
+</html>
